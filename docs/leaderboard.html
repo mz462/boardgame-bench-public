@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌游测评排行榜</title><style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3de;--soft:#f1f0ec;--blue:#2a78d6;--band:#2a78d638;--warn:#a85a00}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#3a3a37;--soft:#262624;--blue:#3987e5;--band:#3987e54d;--warn:#e0a04a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:21px;margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:26px 0 8px}
+p,li{color:var(--ink2);max-width:70ch}
+.lead{margin:0 0 16px}
+ol{padding-left:22px}
+.note{font-size:13.5px;margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:var(--ink2);font-size:12px;white-space:nowrap;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td small{display:block;color:var(--ink2);font-size:11.5px;line-height:1.4}
+.m{font-weight:600}.m small{font-weight:400}
+.b{font-weight:600}
+.v{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--ink2);white-space:normal}
+.dim{color:var(--ink2)}
+.yes{font-weight:600}
+td small.warn{color:var(--warn)}
+.bar{position:relative;width:150px;height:14px;margin:3px 0 2px;background:var(--soft);border-radius:3px}
+.bar i{position:absolute;top:0;bottom:0}
+.mid{left:50%;width:1px;background:var(--ink2);opacity:.45}
+.band{background:var(--band);border-radius:3px}
+.dot{width:8px;height:8px;top:3px!important;bottom:auto!important;margin-left:-4px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--bg)}
+.rows{table-layout:fixed;min-width:1248px}
+.rows td:first-child,.rows td:nth-child(5){white-space:normal}
+.elo{width:auto;min-width:420px}
+.bot td{color:var(--ink2)}.bot .m{font-weight:400}
+</style></head><body><main>
+<h1>桌游测评排行榜</h1>
+<p class="lead">一个模型和几个固定水平的 bot 同桌打整局。数据到 2026-12-18，模型一共打完 355 局（同桌对打的一局，两个模型各算一局）。</p>
+<ol>
+<li>名次分：第一名 1 分，最后一名 0 分，中间等距；并列的名次平分。和同桌 bot 一样强就是 0.5，横条上的竖线就是 0.5。</li>
+<li>90% 区间：圆点是平均分，色带是区间。一个系列一般只有 10 局，区间很宽。</li>
+<li>“和上面的行比”：和上面最近的、打过同一批 seed 的那一行做配对检验。p 小于 0.05 才写“低于”或“高于”，否则这两行分不出高低。</li>
+<li>每张表内部才能比。不同对手、不同提示版本的表之间不能直接比。</li>
+</ol>
+<h2>电力公司</h2>
+<h3>对 3 个 hard · 提示第 2 版</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">claude-opus-5-5@300k<small>cursor</small></td>
+<td class="n b">0.767</td>
+<td><div class="bar" title="名次分 0.767，90% 区间 0.57 到 0.93"><i class="mid"></i><i class="band" style="left:56.7%;width:36.7%"></i><i class="dot" style="left:76.7%"></i></div><small>0.57 – 0.93</small></td>
+<td class="n">7 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">1 / 1417</td>
+<td class="n">0</td>
+<td class="n">9</td>
+<td class="n">261k<small>缓存 54%</small></td>
+<td class="n">41k</td>
+<td class="v">pilot<br>引擎 d1980c0<br>测试台 bc4204d</td>
+</tr>
+<tr>
+<td class="m">grok-4.7<small>grok</small></td>
+<td class="n b">0.767</td>
+<td><div class="bar" title="名次分 0.767，90% 区间 0.57 到 0.93"><i class="mid"></i><i class="band" style="left:56.7%;width:36.7%"></i><i class="dot" style="left:76.7%"></i></div><small>0.57 – 0.93</small></td>
+<td class="n">6 / 10</td>
+<td><span class="dim">分不开：claude-opus-5-5@300k</span><small>p=1.000，同 seed 10 局</small></td>
+<td class="n">0 / 1477</td>
+<td class="n">0</td>
+<td class="n">167</td>
+<td class="n">308k<small>缓存 47%</small></td>
+<td class="n">594k</td>
+<td class="v">pilot<br>引擎 d1980c0<br>测试台 c5b1dc5</td>
+</tr>
+<tr>
+<td class="m">claude-fable-5-1@1m<small>cursor</small></td>
+<td class="n b">0.667</td>
+<td><div class="bar" title="名次分 0.667，90% 区间 0.43 到 0.86"><i class="mid"></i><i class="band" style="left:42.9%;width:42.9%"></i><i class="dot" style="left:66.7%"></i></div><small>0.43 – 0.86</small></td>
+<td class="n">3 / 7<small class="warn">另有 2 局没打完</small></td>
+<td><span class="dim">分不开：grok-4.7</span><small>p=1.000，同 seed 7 局</small></td>
+<td class="n">0 / 1092</td>
+<td class="n">0</td>
+<td class="n">43</td>
+<td class="n">340k<small>缓存 61%</small></td>
+<td class="n">171k</td>
+<td class="v">pilot<br>引擎 d1980c0<br>测试台 bc4204d</td>
+</tr></tbody></table></div>
+<h3>对 3 个 hard · 提示第 1 版</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">gemini-4-argon-medium<small>agy</small></td>
+<td class="n b">0.967</td>
+<td><div class="bar" title="名次分 0.967，90% 区间 0.90 到 1.00"><i class="mid"></i><i class="band" style="left:90.0%;width:10.0%"></i><i class="dot" style="left:96.7%"></i></div><small>0.90 – 1.00</small></td>
+<td class="n">9 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">0 / 1355</td>
+<td class="n">0</td>
+<td class="n">30</td>
+<td class="n">733k<small>缓存 9%</small></td>
+<td class="n">125k</td>
+<td class="v">pilot<br>引擎 699319c* b79a640*</td>
+</tr>
+<tr>
+<td class="m">gemini-3.8-flash-medium<small>agy</small></td>
+<td class="n b">0.900</td>
+<td><div class="bar" title="名次分 0.900，90% 区间 0.80 到 1.00"><i class="mid"></i><i class="band" style="left:80.0%;width:20.0%"></i><i class="dot" style="left:90.0%"></i></div><small>0.80 – 1.00</small></td>
+<td class="n">8 / 10</td>
+<td><span class="dim">分不开：gemini-4-argon-medium</span><small>p=0.750，同 seed 10 局</small></td>
+<td class="n">0 / 1420</td>
+<td class="n">0</td>
+<td class="n">32</td>
+<td class="n">831k<small>缓存 5%</small></td>
+<td class="n">416k</td>
+<td class="v">pilot<br>引擎 699319c*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.867</td>
+<td><div class="bar" title="名次分 0.867，90% 区间 0.77 到 0.95"><i class="mid"></i><i class="band" style="left:76.7%;width:18.3%"></i><i class="dot" style="left:86.7%"></i></div><small>0.77 – 0.95</small></td>
+<td class="n">15 / 20</td>
+<td><span class="dim">分不开：gemini-3.8-flash-medium</span><small>p=0.750，同 seed 10 局</small></td>
+<td class="n">0 / 3032</td>
+<td class="n">0</td>
+<td class="n">13</td>
+<td class="n">604k<small>缓存 61%</small></td>
+<td class="n">16k</td>
+<td class="v">pilot<br>引擎 af06489* 556c065* 699319c*</td>
+</tr>
+<tr>
+<td class="m">grok-4.7<small>grok</small></td>
+<td class="n b">0.867</td>
+<td><div class="bar" title="名次分 0.867，90% 区间 0.73 到 0.97"><i class="mid"></i><i class="band" style="left:73.3%;width:23.3%"></i><i class="dot" style="left:86.7%"></i></div><small>0.73 – 0.97</small></td>
+<td class="n">7 / 10</td>
+<td><span class="dim">分不开：gpt-6.1-sol</span><small>p=0.500，同 seed 10 局</small></td>
+<td class="n">0 / 1326</td>
+<td class="n">0</td>
+<td class="n">100</td>
+<td class="n">264k<small>缓存 56%</small></td>
+<td class="n">391k</td>
+<td class="v">pilotv1<br>引擎 699319c* 75cde91*</td>
+</tr>
+<tr>
+<td class="m">k3.1-pro<small>kimi</small></td>
+<td class="n b">0.750</td>
+<td><div class="bar" title="名次分 0.750，90% 区间 0.50 到 1.00"><i class="mid"></i><i class="band" style="left:50.0%;width:50.0%"></i><i class="dot" style="left:75.0%"></i></div><small>0.50 – 1.00</small></td>
+<td class="n">2 / 4<small class="warn">另有 2 局没打完</small></td>
+<td><span class="dim">分不开：grok-4.7</span><small>p=1.000，同 seed 4 局</small></td>
+<td class="n">0 / 536</td>
+<td class="n">0</td>
+<td class="n">60</td>
+<td class="n">181k<small>缓存 58%</small></td>
+<td class="n">175k</td>
+<td class="v">pilot<br>引擎 75cde91* 9efd160* a8d0ea3* 560ee59*</td>
+</tr>
+<tr>
+<td class="m">grok-4.6<small>grok</small></td>
+<td class="n b">0.600</td>
+<td><div class="bar" title="名次分 0.600，90% 区间 0.40 到 0.77"><i class="mid"></i><i class="band" style="left:40.0%;width:36.7%"></i><i class="dot" style="left:60.0%"></i></div><small>0.40 – 0.77</small></td>
+<td class="n">3 / 10</td>
+<td><span class="dim">分不开：grok-4.7</span><small>p=0.125，同 seed 10 局</small></td>
+<td class="n">1 / 1274</td>
+<td class="n">0</td>
+<td class="n">207</td>
+<td class="n">182k<small>缓存 34%</small></td>
+<td class="n">642k</td>
+<td class="v">pilot<br>引擎 d1980c0*</td>
+</tr>
+<tr>
+<td class="m">gpt-6-luna<small>codex</small></td>
+<td class="n b">0.050</td>
+<td><div class="bar" title="名次分 0.050，90% 区间 0.00 到 0.12"><i class="mid"></i><i class="band" style="left:0.0%;width:11.7%"></i><i class="dot" style="left:5.0%"></i></div><small>0.00 – 0.12</small></td>
+<td class="n">0 / 20</td>
+<td><span class="yes">低于 grok-4.6</span><small>p=0.016，同 seed 10 局</small></td>
+<td class="n">13 / 1846</td>
+<td class="n">0</td>
+<td class="n">5</td>
+<td class="n">353k<small>缓存 60%</small></td>
+<td class="n">11k</td>
+<td class="v">pilot<br>引擎 af06489* 556c065*</td>
+</tr>
+<tr>
+<td class="m">composer-2.5<small>cursor</small></td>
+<td class="n b">0.033</td>
+<td><div class="bar" title="名次分 0.033，90% 区间 0.00 到 0.10"><i class="mid"></i><i class="band" style="left:0.0%;width:10.0%"></i><i class="dot" style="left:3.3%"></i></div><small>0.00 – 0.10</small></td>
+<td class="n">0 / 10</td>
+<td><span class="dim">分不开：gpt-6-luna</span><small>p=1.000，同 seed 10 局</small></td>
+<td class="n">5 / 1007</td>
+<td class="n">0</td>
+<td class="n">15</td>
+<td class="n">264k<small>缓存 48%</small></td>
+<td class="n">78k</td>
+<td class="v">pilot<br>引擎 699319c*</td>
+</tr></tbody></table></div>
+<p class="note">两版提示的成绩不能直接比。连接两版的是 grok-4.7：同 seed 10 局两版都打了，第 2 版减第 1 版平均 −0.100，p=0.625，看不出提示改动带来差别。</p>
+<h3>同桌对打</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>同桌</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">grok-4.7<small>grok</small></td>
+<td class="n b">0.694</td>
+<td><div class="bar" title="名次分 0.694，90% 区间 0.50 到 0.86"><i class="mid"></i><i class="band" style="left:50.0%;width:36.1%"></i><i class="dot" style="left:69.4%"></i></div><small>0.50 – 0.86</small></td>
+<td class="n">6 / 12</td>
+<td>hard、hard、grok-4.6</td>
+<td class="n">0 / 1725</td>
+<td class="n">0</td>
+<td class="n">137</td>
+<td class="n">306k<small>缓存 42%</small></td>
+<td class="n">488k</td>
+<td class="v">duel<br>引擎 d1980c0<br>测试台 bc4204d</td>
+</tr>
+<tr>
+<td class="m">grok-4.6<small>grok</small></td>
+<td class="n b">0.361</td>
+<td><div class="bar" title="名次分 0.361，90% 区间 0.19 到 0.53"><i class="mid"></i><i class="band" style="left:19.4%;width:33.3%"></i><i class="dot" style="left:36.1%"></i></div><small>0.19 – 0.53</small></td>
+<td class="n">1 / 12</td>
+<td>hard、hard、grok-4.7</td>
+<td class="n">3 / 1640</td>
+<td class="n">0</td>
+<td class="n">221</td>
+<td class="n">195k<small>缓存 19%</small></td>
+<td class="n">670k</td>
+<td class="v">duel<br>引擎 d1980c0<br>测试台 bc4204d</td>
+</tr></tbody></table></div>
+<p class="note">grok-4.7 对 grok-4.6：12 局里名次高 9 局、相同 0 局、低 3 局，平均分差 +0.333，p=0.113，还不够分出高低。</p>
+<h3>其他桌</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>对手</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.967</td>
+<td><div class="bar" title="名次分 0.967，90% 区间 0.90 到 1.00"><i class="mid"></i><i class="band" style="left:90.0%;width:10.0%"></i><i class="dot" style="left:96.7%"></i></div><small>0.90 – 1.00</small></td>
+<td class="n">19 / 20</td>
+<td>3 个 normal</td>
+<td class="n">1 / 3014</td>
+<td class="n">0</td>
+<td class="n">13</td>
+<td class="n">606k<small>缓存 60%</small></td>
+<td class="n">16k</td>
+<td class="v">pilot<br>引擎 af06489* 556c065* 699319c*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.900</td>
+<td><div class="bar" title="名次分 0.900，90% 区间 0.80 到 1.00"><i class="mid"></i><i class="band" style="left:80.0%;width:20.0%"></i><i class="dot" style="left:90.0%"></i></div><small>0.80 – 1.00</small></td>
+<td class="n">8 / 10</td>
+<td>3 个 hunt</td>
+<td class="n">0 / 1323</td>
+<td class="n">0</td>
+<td class="n">10</td>
+<td class="n">533k<small>缓存 62%</small></td>
+<td class="n">14k</td>
+<td class="v">pilot<br>引擎 75cde91*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.900</td>
+<td><div class="bar" title="名次分 0.900，90% 区间 0.80 到 0.98"><i class="mid"></i><i class="band" style="left:80.0%;width:18.3%"></i><i class="dot" style="left:90.0%"></i></div><small>0.80 – 0.98</small></td>
+<td class="n">17 / 20</td>
+<td>3 个 shaoyu</td>
+<td class="n">0 / 2569</td>
+<td class="n">0</td>
+<td class="n">9</td>
+<td class="n">477k<small>缓存 62%</small></td>
+<td class="n">13k</td>
+<td class="v">pilot<br>引擎 699319c* a8d0ea3* 81e40b1* 75cde91*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.883</td>
+<td><div class="bar" title="名次分 0.883，90% 区间 0.78 到 0.97"><i class="mid"></i><i class="band" style="left:78.3%;width:18.3%"></i><i class="dot" style="left:88.3%"></i></div><small>0.78 – 0.97</small></td>
+<td class="n">16 / 20</td>
+<td>3 个 expert</td>
+<td class="n">0 / 2746</td>
+<td class="n">0</td>
+<td class="n">10</td>
+<td class="n">538k<small>缓存 63%</small></td>
+<td class="n">14k</td>
+<td class="v">pilot<br>引擎 699319c* a8d0ea3* 81e40b1* 75cde91*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.800</td>
+<td><div class="bar" title="名次分 0.800，90% 区间 0.70 到 0.90"><i class="mid"></i><i class="band" style="left:70.0%;width:20.0%"></i><i class="dot" style="left:80.0%"></i></div><small>0.70 – 0.90</small></td>
+<td class="n">4 / 10</td>
+<td>4 个 hunt（5 人桌）</td>
+<td class="n">0 / 1057</td>
+<td class="n">0</td>
+<td class="n">7</td>
+<td class="n">451k<small>缓存 62%</small></td>
+<td class="n">11k</td>
+<td class="v">five<br>引擎 9b76de3* a8d0ea3*</td>
+</tr>
+<tr>
+<td class="m">gpt-6.1-sol<small>codex</small></td>
+<td class="n b">0.800</td>
+<td><div class="bar" title="名次分 0.800，90% 区间 0.68 到 0.93"><i class="mid"></i><i class="band" style="left:67.5%;width:25.0%"></i><i class="dot" style="left:80.0%"></i></div><small>0.68 – 0.93</small></td>
+<td class="n">5 / 10</td>
+<td>4 个 shaoyu（5 人桌）</td>
+<td class="n">1 / 1093</td>
+<td class="n">0</td>
+<td class="n">7</td>
+<td class="n">449k<small>缓存 62%</small></td>
+<td class="n">11k</td>
+<td class="v">five<br>引擎 81e40b1*</td>
+</tr>
+<tr>
+<td class="m">gpt-6-luna<small>codex</small></td>
+<td class="n b">0.267</td>
+<td><div class="bar" title="名次分 0.267，90% 区间 0.10 到 0.43"><i class="mid"></i><i class="band" style="left:10.0%;width:33.3%"></i><i class="dot" style="left:26.7%"></i></div><small>0.10 – 0.43</small></td>
+<td class="n">1 / 10</td>
+<td>3 个 normal</td>
+<td class="n">1 / 987</td>
+<td class="n">0</td>
+<td class="n">5</td>
+<td class="n">369k<small>缓存 60%</small></td>
+<td class="n">12k</td>
+<td class="v">gate<br>引擎 af06489*</td>
+</tr>
+<tr>
+<td class="m">gpt-6-luna<small>codex</small></td>
+<td class="n b">0.117</td>
+<td><div class="bar" title="名次分 0.117，90% 区间 0.05 到 0.18"><i class="mid"></i><i class="band" style="left:5.0%;width:13.3%"></i><i class="dot" style="left:11.7%"></i></div><small>0.05 – 0.18</small></td>
+<td class="n">0 / 20</td>
+<td>3 个 normal</td>
+<td class="n">8 / 1997</td>
+<td class="n">0</td>
+<td class="n">6</td>
+<td class="n">380k<small>缓存 59%</small></td>
+<td class="n">12k</td>
+<td class="v">pilot<br>引擎 af06489* 556c065*</td>
+</tr></tbody></table></div>
+<h3>Elo（次要数字）</h3><div class="scroll"><table class="elo"><thead><tr><th>选手</th><th>Elo</th><th>90% 区间</th><th>局数</th></tr></thead><tbody><tr><td class="m">gemini-4-argon-medium<small>agy</small></td><td class="n b">2150</td><td class="n">1970 – 2378</td><td class="n">10</td></tr><tr><td class="m">gpt-6.1-sol<small>codex</small></td><td class="n b">2105</td><td class="n">2019 – 2228</td><td class="n">80</td></tr><tr><td class="m">gemini-3.8-flash-medium<small>agy</small></td><td class="n b">1991</td><td class="n">1835 – 2346</td><td class="n">10</td></tr><tr class="bot"><td class="m">shaoyu<small>bot</small></td><td class="n b">1869</td><td class="n">1825 – 1911</td><td class="n">220</td></tr><tr><td class="m">claude-opus-5-5@300k<small>cursor</small></td><td class="n b">1831</td><td class="n">1645 – 2213</td><td class="n">10</td></tr><tr><td class="m">grok-4.7<small>grok</small></td><td class="n b">1831</td><td class="n">1668 – 2076</td><td class="n">10</td></tr><tr><td class="m">k3.1-pro<small>kimi</small></td><td class="n b">1806</td><td class="n">1622 – 2078</td><td class="n">4</td></tr><tr class="bot"><td class="m">expert<small>bot</small></td><td class="n b">1748</td><td class="n">1720 – 1778</td><td class="n">420</td></tr><tr><td class="m">claude-fable-5-1@1m<small>cursor</small></td><td class="n b">1747</td><td class="n">1549 – 1984</td><td class="n">7</td></tr><tr><td class="m">grok-4.6<small>grok</small></td><td class="n b">1701</td><td class="n">1554 – 1847</td><td class="n">10</td></tr><tr class="bot"><td class="m">hard<small>bot</small></td><td class="n b">1633</td><td class="n">1609 – 1661</td><td class="n">711</td></tr><tr class="bot"><td class="m">normal<small>bot</small></td><td class="n b">1500</td><td class="n">1500 – 1500</td><td class="n">650</td></tr><tr><td class="m">gpt-6-luna<small>codex</small></td><td class="n b">1206</td><td class="n">1104 – 1287</td><td class="n">50</td></tr><tr><td class="m">composer-2.5<small>cursor</small></td><td class="n b">1115</td><td class="n">888 – 1265</td><td class="n">10</td></tr><tr class="bot"><td class="m">easy<small>bot</small></td><td class="n b">939</td><td class="n">853 – 992</td><td class="n">400</td></tr><tr class="bot"><td class="m">random<small>bot</small></td><td class="n b">80</td><td class="n">2 – 139</td><td class="n">200</td></tr></tbody></table></div>
+<h2>波多黎各</h2>
+<h3>对 3 个 master · 提示决策模型（只选选项，不写字）</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">gemini-decision-2<small>gdecide</small></td>
+<td class="n b">0.067</td>
+<td><div class="bar" title="名次分 0.067，90% 区间 0.00 到 0.13"><i class="mid"></i><i class="band" style="left:0.0%;width:13.3%"></i><i class="dot" style="left:6.7%"></i></div><small>0.00 – 0.13</small></td>
+<td class="n">0 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">0 / 526</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">156k<small>缓存 0%</small></td>
+<td class="n">0k</td>
+<td class="v">pilot<br>引擎 da1e141<br>测试台 bc4204d*</td>
+</tr></tbody></table></div>
+<h3>对 3 个 master</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">claude-opus-5-5@300k<small>cursor</small></td>
+<td class="n b">0.833</td>
+<td><div class="bar" title="名次分 0.833，90% 区间 0.67 到 0.97"><i class="mid"></i><i class="band" style="left:66.7%;width:30.0%"></i><i class="dot" style="left:83.3%"></i></div><small>0.67 – 0.97</small></td>
+<td class="n">7 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">3 / 540</td>
+<td class="n">0</td>
+<td class="n">5</td>
+<td class="n">214k<small>缓存 64%</small></td>
+<td class="n">22k</td>
+<td class="v">pilot<br>引擎 da1e141<br>测试台 bc4204d</td>
+</tr>
+<tr>
+<td class="m">grok-4.7<small>grok</small></td>
+<td class="n b">0.800</td>
+<td><div class="bar" title="名次分 0.800，90% 区间 0.60 到 0.97"><i class="mid"></i><i class="band" style="left:60.0%;width:36.7%"></i><i class="dot" style="left:80.0%"></i></div><small>0.60 – 0.97</small></td>
+<td class="n">7 / 10</td>
+<td><span class="dim">分不开：claude-opus-5-5@300k</span><small>p=1.000，同 seed 10 局</small></td>
+<td class="n">3 / 578</td>
+<td class="n">0</td>
+<td class="n">104</td>
+<td class="n">241k<small>缓存 62%</small></td>
+<td class="n">335k</td>
+<td class="v">pilot<br>引擎 f9f61b8*</td>
+</tr></tbody></table></div>
+<h3>对 3 个 hard · 提示决策模型（只选选项，不写字）</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">gemini-decision-2<small>gdecide</small></td>
+<td class="n b">0.033</td>
+<td><div class="bar" title="名次分 0.033，90% 区间 0.00 到 0.10"><i class="mid"></i><i class="band" style="left:0.0%;width:10.0%"></i><i class="dot" style="left:3.3%"></i></div><small>0.00 – 0.10</small></td>
+<td class="n">0 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">0 / 380</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">111k<small>缓存 0%</small></td>
+<td class="n">0k</td>
+<td class="v">pilot<br>引擎 da1e141<br>测试台 bc4204d*</td>
+</tr></tbody></table></div>
+<h3>对 3 个 hard</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">grok-4.7<small>grok</small></td>
+<td class="n b">0.900</td>
+<td><div class="bar" title="名次分 0.900，90% 区间 0.77 到 1.00"><i class="mid"></i><i class="band" style="left:76.7%;width:23.3%"></i><i class="dot" style="left:90.0%"></i></div><small>0.77 – 1.00</small></td>
+<td class="n">8 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">0 / 481</td>
+<td class="n">0</td>
+<td class="n">79</td>
+<td class="n">195k<small>缓存 54%</small></td>
+<td class="n">254k</td>
+<td class="v">pilot<br>引擎 edb6d32*</td>
+</tr>
+<tr>
+<td class="m">grok-4.6<small>grok</small></td>
+<td class="n b">0.500</td>
+<td><div class="bar" title="名次分 0.500，90% 区间 0.33 到 0.70"><i class="mid"></i><i class="band" style="left:33.3%;width:36.7%"></i><i class="dot" style="left:50.0%"></i></div><small>0.33 – 0.70</small></td>
+<td class="n">2 / 10</td>
+<td><span class="yes">低于 grok-4.7</span><small>p=0.008，同 seed 10 局</small></td>
+<td class="n">0 / 443</td>
+<td class="n">0</td>
+<td class="n">114</td>
+<td class="n">135k<small>缓存 39%</small></td>
+<td class="n">342k</td>
+<td class="v">pilot<br>引擎 edb6d32*</td>
+</tr>
+<tr>
+<td class="m">gpt-6-luna<small>codex</small></td>
+<td class="n b">0.150</td>
+<td><div class="bar" title="名次分 0.150，90% 区间 0.03 到 0.28"><i class="mid"></i><i class="band" style="left:3.3%;width:25.0%"></i><i class="dot" style="left:15.0%"></i></div><small>0.03 – 0.28</small></td>
+<td class="n">0 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">4 / 410</td>
+<td class="n">1</td>
+<td class="n">3</td>
+<td class="n">260k<small>缓存 52%</small></td>
+<td class="n">5k</td>
+<td class="v">gate<br>引擎 edb6d32*</td>
+</tr>
+<tr>
+<td class="m">composer-2.5<small>cursor</small></td>
+<td class="n b">0.133</td>
+<td><div class="bar" title="名次分 0.133，90% 区间 0.03 到 0.27"><i class="mid"></i><i class="band" style="left:3.3%;width:23.3%"></i><i class="dot" style="left:13.3%"></i></div><small>0.03 – 0.27</small></td>
+<td class="n">0 / 10</td>
+<td><span class="dim">分不开：grok-4.6</span><small>p=0.063，同 seed 10 局</small></td>
+<td class="n">6 / 427</td>
+<td class="n">0</td>
+<td class="n">5</td>
+<td class="n">127k<small>缓存 50%</small></td>
+<td class="n">43k</td>
+<td class="v">pilot<br>引擎 edb6d32*</td>
+</tr></tbody></table></div>
+<h3>对 3 个 normal · 提示决策模型（只选选项，不写字）</h3>
+<div class="scroll"><table class="rows">
+<colgroup><col style="width:208px"><col style="width:62px"><col style="width:172px"><col style="width:104px"><col style="width:196px"><col style="width:96px"><col style="width:46px"><col style="width:68px"><col style="width:78px"><col style="width:68px"><col style="width:150px"></colgroup>
+<thead><tr><th>模型</th><th>名次分</th><th>90% 区间</th><th>第一名 / 局数</th><th>和上面的行比</th><th>被拒 / 决策</th><th>兜底</th><th>每局分钟</th><th>每局输入</th><th>每局输出</th><th>系列和版本</th></tr></thead>
+<tbody><tr>
+<td class="m">gemini-decision-2<small>gdecide</small></td>
+<td class="n b">0.833</td>
+<td><div class="bar" title="名次分 0.833，90% 区间 0.67 到 0.97"><i class="mid"></i><i class="band" style="left:66.7%;width:30.0%"></i><i class="dot" style="left:83.3%"></i></div><small>0.67 – 0.97</small></td>
+<td class="n">7 / 10</td>
+<td><span class="dim">—</span></td>
+<td class="n">0 / 570</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">172k<small>缓存 0%</small></td>
+<td class="n">0k</td>
+<td class="v">pilot<br>引擎 da1e141<br>测试台 bc4204d*</td>
+</tr></tbody></table></div>
+<h3>Elo（次要数字）</h3><div class="scroll"><table class="elo"><thead><tr><th>选手</th><th>Elo</th><th>90% 区间</th><th>局数</th></tr></thead><tbody><tr><td class="m">claude-opus-5-5@300k<small>cursor</small></td><td class="n b">2550</td><td class="n">2384 – 2860</td><td class="n">10</td></tr><tr><td class="m">grok-4.7<small>grok</small></td><td class="n b">2443</td><td class="n">2303 – 2643</td><td class="n">20</td></tr><tr class="bot"><td class="m">master<small>bot</small></td><td class="n b">2284</td><td class="n">2234 – 2349</td><td class="n">240</td></tr><tr class="bot"><td class="m">hard<small>bot</small></td><td class="n b">1878</td><td class="n">1846 – 1923</td><td class="n">660</td></tr><tr><td class="m">grok-4.6<small>grok</small></td><td class="n b">1878</td><td class="n">1732 – 2025</td><td class="n">10</td></tr><tr><td class="m">gemini-decision-2<small>gdecide</small></td><td class="n b">1655</td><td class="n">1558 – 1738</td><td class="n">30</td></tr><tr><td class="m">gpt-6-luna<small>codex</small></td><td class="n b">1592</td><td class="n">1350 – 1738</td><td class="n">10</td></tr><tr><td class="m">composer-2.5<small>cursor</small></td><td class="n b">1570</td><td class="n">1318 – 1713</td><td class="n">10</td></tr><tr class="bot"><td class="m">normal<small>bot</small></td><td class="n b">1500</td><td class="n">1500 – 1500</td><td class="n">620</td></tr><tr class="bot"><td class="m">random<small>bot</small></td><td class="n b">1158</td><td class="n">1109 – 1200</td><td class="n">230</td></tr></tbody></table></div>
+<h2>说明</h2>
+<ol>
+<li>通道：模型名下面的小字是调用通道。codex、cursor、kimi、grok 是订阅通道，agy 是本机的 Antigravity 命令行。都不是 API，后端可能加自己的系统提示。所以不同通道之间，成绩只能粗比，token 数不能比。</li>
+<li>被拒 / 决策：模型回的走法不合法或格式不对的次数，和它做的决策数。连续 3 次不合法，就替它随机走一步，记为一次兜底。</li>
+<li>每局分钟：模型自己思考的时间，不含 bot 的时间。</li>
+<li>hunt 是几个 bot 合伙围堵模型的打法，不为自己争名次。对 hunt 的局只在“其他桌”列出，不进 Elo。</li>
+<li>Elo：把每局拆成两两胜负来拟合，normal 定为 1500。它把不同对手的局合在一起，电力公司还混了两版提示，所以只当次要数字。</li>
+<li>系列和版本：第一行是系列名，下面是当时的引擎版本和测试台版本。带 * 的是当时仓库里有未提交的改动。</li>
+</ol>
+</main></body></html>

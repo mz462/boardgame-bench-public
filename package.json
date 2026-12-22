@@ -1,0 +1,15 @@
+{
+  "name": "boardgame-bench",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "play": "tsx --no-deprecation src/play.ts",
+    "replay": "tsx --no-deprecation src/replay.ts",
+    "elo": "tsx src/elo.ts",
+    "score": "tsx --no-deprecation src/score.ts",
+    "board": "tsx --no-deprecation src/board.ts",
+    "check": "tsx --no-deprecation src/play.ts --check"
+  },
+  "devDependencies": { "tsx": "^4.23.15" },
+  "engines": { "node": ">=22" }
+}
