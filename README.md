@@ -41,7 +41,7 @@ sibling checkouts that are not part of this repository.
 ## Preliminary results
 
 Prompt v1 unless noted, same seeds within a game. See `docs/leaderboard.html`
-(labels in Chinese) and `runs/`.
+and `runs/`.
 
 | Game | Opponents | Model | Games | Rank score | Wins |
 | --- | --- | --- | --- | --- | --- |
@@ -63,6 +63,26 @@ Known limits: 10 games separate only large gaps; frontier models saturate the
 current bots (0.87 to 0.97), so stronger anchors and model-vs-model tables are next.
 Each row is a model at its channel's default settings; the channel is part of the
 model id in the logs.
+
+## Harbor task format
+
+`harbor/puertorico-pilot-3-vs-hard/` is one seeded game packaged as a
+[Harbor](https://harborframework.com) task: the agent plays seat P1 of Puerto Rico
+against 3 hard bots through a shell command (`bgb rules`, `bgb state`,
+`bgb move "<move>"`). No network is needed.
+
+- The verifier replays the move log from the seed with its own copy of the engine,
+  recomputes every bot move and checks every agent move, then writes the rank score
+  to `/logs/verifier/reward.txt`.
+- Checked with `harbor run` (Harbor 0.31): the reference solution (the strongest bot
+  playing the agent's seat) scores 1.0, and an agent that does nothing scores 0.0.
+- The engine bundle (`bgb.min.js`) is built from the private engine checkouts with
+  `scripts/harbor-bundle.sh` and is not committed, so the task does not build from
+  this repository alone.
+- Known limit: the bundle sits inside the agent's container. A hosted version should
+  run the game in a separate service the agent can only talk to.
+
+Every other seed and table is the same task with a different `task.json`.
 
 ## Logs
 
