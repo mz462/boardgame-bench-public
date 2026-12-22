@@ -82,3 +82,7 @@ npm run elo -- puertorico-elo-
 npm run board
 npm run replay -- runs/<file>.jsonl
 ```
+
+## License
+
+MIT. See `LICENSE`. The game engines and bots are not part of this repository and are not covered.
